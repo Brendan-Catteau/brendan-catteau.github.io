@@ -4,223 +4,128 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brendan Catteau – Monteur, cadreur, réalisateur</title>
-<meta name="description" content="Étudiant de 2ème année en RAV à 3iS, à la recherche d'un stage ou d'une alternance en montage, cadrage et réalisation.">
+<meta name="description" content="Étudiant de 2ème année en RAV à 3iS, à la recherche d’un stage ou d’une alternance en montage, cadrage et réalisation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#161a1f; --surface:#1f252c; --line:#323a43;
-  --text:#e8ecef; --muted:#9aa5b1; --accent:#e0a458; --accent-ink:#1a1306;
-  --max:1080px;
-}
-@media (prefers-color-scheme: light){
-  :root{ --bg:#eef1f3; --surface:#fff; --line:#d3d9de; --text:#161a1f; --muted:#56616d; --accent:#a8661a; --accent-ink:#fff; }
-}
+:root{--bg:#f5f5f7;--ink:#17182b;--mute:#555770;--coral:#ff5b3a;--pad:clamp(1rem,4vw,3rem)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font:400 1.0625rem/1.65 "Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 1.25rem}
-h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.025em}
-h1{font-size:clamp(2.6rem,7vw,4.8rem);font-weight:800}
-h2{font-size:clamp(1.8rem,4.5vw,2.4rem);margin-bottom:1.5rem}
-h3{font-size:1.35rem;letter-spacing:-.015em}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+h1,h2,h3,.mail{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;line-height:1;letter-spacing:-.03em;text-wrap:balance}
+p{max-width:60ch;text-wrap:pretty}p+p{margin-top:.8rem}
 .nw{white-space:nowrap}
-.tc{display:block;font:500 .85rem/1 "Hanken Grotesk",system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.08em;color:var(--accent);margin-bottom:.6rem}
-h1,h2,h3,.lead,.status{text-wrap:balance}
-p{text-wrap:pretty}
-p{max-width:62ch}
-p + p{margin-top:1rem}
-
-header.top{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0}
-.logo{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;font-size:1.2rem;letter-spacing:-.02em;text-decoration:none}
-nav{display:flex;gap:1.25rem}
-nav a{text-decoration:none;color:var(--muted)}
-nav a:hover{color:var(--text)}
-
-.hero{padding:2rem 0 3rem}
-.hero p.lead{margin:1.25rem 0 2rem;font-size:1.2rem;color:var(--muted)}
-.status{display:flex;align-items:baseline;gap:.6rem;font-size:.95rem;margin-bottom:1.25rem}
-.status::before{content:"";flex:none;width:.55rem;height:.55rem;border-radius:50%;background:var(--accent)}
-
-
-
-
-.frame{position:relative;aspect-ratio:16/9;background:#000;border-radius:4px;overflow:hidden}
-.frame iframe,.frame .placeholder{position:absolute;inset:0;width:100%;height:100%;border:0}
-.placeholder{display:grid;place-items:center;text-align:center;color:#9aa5b1;padding:1rem;background:repeating-linear-gradient(135deg,#0c0e11 0 14px,#11151a 14px 28px)}
-.placeholder strong{display:block;color:#e8ecef;margin-bottom:.25rem}
-
-.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none;padding:.8rem 1.4rem;border-radius:4px}
-.btn:hover{filter:brightness(1.08)}
-.btn.ghost{background:none;color:var(--text);border:1px solid var(--line)}
-.actions{display:flex;flex-wrap:wrap;gap:.75rem}
-.btn.ghost:hover{border-color:var(--text)}
-
-section{padding:3.5rem 0;border-top:1px solid var(--line)}
-
-.projects{display:grid;gap:3rem}
-.project{display:grid;gap:1rem}
-.project .meta{display:flex;flex-wrap:wrap;gap:.35rem 0;color:var(--muted);font-size:.95rem}
-.role{color:var(--accent);font-weight:600}
-.meta span:not(:last-child)::after{content:"·";margin:0 .6rem;color:var(--muted)}
-
-.about{display:grid;gap:2rem}
-@media(min-width:760px){ .about{grid-template-columns:260px 1fr;gap:3rem} }
-.photo{aspect-ratio:3/4;background:var(--surface);border:1px solid var(--line);border-radius:4px;display:grid;place-items:center;color:var(--muted);text-align:center;padding:0;overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:cover;border-radius:4px}
-.tools{display:grid;gap:1.25rem;margin-top:1.5rem}
-@media(min-width:600px){ .tools{grid-template-columns:1fr 1fr} }
-.tools h3{font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:1rem;font-weight:600;letter-spacing:0;margin-bottom:.4rem}
-.tools ul{list-style:none;padding:0;color:var(--muted)}
-
-.contact p{margin-bottom:1.5rem}
-footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
-@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
-
-/* ===== Mobile ===== */
-@media (max-width:640px){
-  body{font-size:1rem}
-  .wrap{padding:0 1rem}
-  header.top{flex-direction:column;align-items:flex-start;gap:.4rem;padding:1rem 0 .5rem}
-  .logo{white-space:nowrap}
-  nav{gap:1.1rem}
-  nav a{padding:.3rem 0}
-  .hero{padding:1rem 0 2rem}
-  .status{font-size:.9rem;line-height:1.4}
-  h1{font-size:calc((100vw - 2rem) / 10.5)}
-  .hero p.lead{font-size:1.05rem;margin:1rem 0 1.5rem}
-  section{padding:2.5rem 0}
-  .projects{gap:2.25rem}
-  .actions .btn{flex:1 1 100%;text-align:center;overflow-wrap:anywhere}
-  .contact .actions .btn.ghost{flex:1 1 calc(50% - .4rem)}
-  .photo{max-width:none;aspect-ratio:4/5}
-}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1.1rem 0}
+.top a{text-decoration:none;font-weight:500}.logo{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800!important}
+.top nav{display:flex;gap:1.5rem}.top nav a{padding:.4rem 0;color:var(--mute)}.top nav a:hover{color:var(--ink)}
+/* bandeau : une timeline de montage qui se joue sous une tête de lecture fixe */
+#tl{display:block;width:100%;height:clamp(11rem,26vw,17rem);background:#fff;border-top:1px solid #d9dae6;border-bottom:1px solid #d9dae6}
+.hero{padding:clamp(2rem,6vw,4rem) 0 clamp(2rem,6vw,4rem)}
+.status{font-weight:600;margin-bottom:1rem;text-wrap:balance}
+h1{font-size:min(calc((100vw - 2 * var(--pad)) / 10),7rem)}
+.lead{margin-top:1.5rem;font-size:1.2rem;color:var(--mute)}
+.label{font:700 .85rem/1 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:1.5rem}
+.row{display:grid;gap:1.25rem;padding:2.25rem 0;border-top:1px solid #d9dae6}
+@media(min-width:860px){.row{grid-template-columns:5fr 6fr;gap:3rem;align-items:center}}
+.row h3{font-size:clamp(2rem,4vw,3.2rem);margin-bottom:.9rem}
+.row h3 span{background:linear-gradient(transparent 62%,var(--k) 62% 92%,transparent 92%);padding:0 .1em;margin-left:-.1em}
+.meta{font-weight:600;color:var(--mute);margin-bottom:.8rem}
+.rules{font-size:.95rem;color:var(--mute)}.rules b{color:var(--ink)}
+.v{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.v img,.v iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.v img{filter:brightness(.88)}
+.go{position:absolute;inset:0;display:grid;place-items:center}
+.play{width:4rem;height:4rem;border-radius:50%;background:var(--coral);position:relative}
+.go:hover .play{transform:scale(1.1)}
+.play::after{content:"";position:absolute;left:54%;top:50%;transform:translate(-50%,-50%);border-style:solid;border-width:.7rem 0 .7rem 1.2rem;border-color:transparent transparent transparent #fff}
+.v.on img,.v.on .go{display:none}
+section{margin-top:clamp(3rem,8vw,6rem)}
+.ab{display:grid;gap:2rem}
+.photo{aspect-ratio:4/5;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.txt{font-size:1.15rem}.tools{margin-top:1.5rem;font-size:1rem;color:var(--mute)}.tools b{color:var(--ink);margin-right:.75rem}
+@media(min-width:860px){.ab{grid-template-columns:repeat(12,1fr);gap:1.25rem}.txt{grid-column:1/8;align-self:center}.photo{grid-column:9/13;grid-row:1}}
+.mail{display:inline-block;margin-top:.5rem;font-size:clamp(1.5rem,6.2vw,4.4rem);overflow-wrap:anywhere;text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:.07em;text-underline-offset:.12em}
+.links{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem;margin-top:1.5rem;max-width:none;font-weight:500}.links a{padding:.5rem 0}
+footer{margin:clamp(3rem,8vw,5rem) 0 2.5rem;font-size:.9rem;color:var(--mute)}
+@media(max-width:599px){.top nav a:not(:last-child){display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-
-<div class="wrap">
-  <header class="top">
-    <a class="logo" href="#">Brendan Catteau</a>
-    <nav aria-label="Navigation principale">
-      <a href="#projets">Projets</a>
-      <a href="#apropos">À propos</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
-
-  <main>
-    <!-- ACCUEIL + SHOWREEL -->
-    <div class="hero">
-      <span class="status">Disponible : stage de Janvier à Mars 2027 et alternance à partir de Septembre 2027 </span>
-      <h1><span class="nw">Monteur, cadreur,</span> <span class="nw">réalisateur.</span></h1>
-      <p class="lead">Étudiant polyvalent, passionné par le cinéma et les nouvelles technologies. Curieux et déterminé à mener à bien un projet audiovisuel.</p>
-
-      <div class="frame" aria-label="Showreel">
-        <iframe src="https://www.youtube.com/embed/jKfJYJEytAU" allow="fullscreen; picture-in-picture" allowfullscreen title="Showreel"></iframe>
-      </div>
-
-      <div class="actions" style="margin-top:1.75rem">
-        <a class="btn" href="#contact">Me contacter</a>
-        <a class="btn ghost" href="Cv-Brendan-Catteau.pdf" download>Télécharger mon CV</a>
-      </div>
-    </div>
-
-    <section id="projets">
-      <h2><span class="tc">00:01</span>Projets</h2>
-      <div class="projects">
-
-        <article class="project">
-          <div class="frame">
-            <iframe loading="lazy" src="https://www.youtube.com/embed/tUSZ2Bjog1w" allow="fullscreen; picture-in-picture" allowfullscreen title="The Keeper"></iframe>
-          </div>
-          <h3>The Keeper</h3>
-          <div class="meta"><span class="role">Rôle : Réalisateur, Monteur</span><span>Court-métrage</span><span>2026</span><span>Équipe de 5 personnes</span></div>
-          <p>The Keeper est un Court Métrage en anglais ; 3 élèves, dont un français et 2 anglais, visitent un phares qui semble vide. Tout ne se passe pas comme prévu.</p>
-        </article>
-
-        <article class="project">
-          <div class="frame">
-            <iframe loading="lazy" src="https://www.youtube.com/embed/UI0g2c8khho" allow="fullscreen; picture-in-picture" allowfullscreen title="L'Inconnu"></iframe>
-          </div>
-          <h3>L'Inconnu</h3>
-          <div class="meta"><span class="role">Rôle : Co-Réalisateur, Monteur</span><span>Court-métrage</span><span>2026</span><span>48h Challenge</span></div>
-          <p>Court métrage réalisé dans le cadre du 48h Challenge 3iS 2026</p>
-          <p>Thème : Invisible
-          <br>Objet : Parapluie
-          <br>Ligne imposée : "Am I supposed to like this?"</p>
-        </article>
-
-        <article class="project">
-          <div class="frame">
-            <iframe loading="lazy" src="https://www.youtube.com/embed/24kbAA0801s" allow="fullscreen; picture-in-picture" allowfullscreen title="Seulement Nous"></iframe>
-          </div>
-          <h3>Seulement Nous</h3>
-          <div class="meta"><span class="role">Rôle : Co-Réalisateur, Monteur</span><span>Court-métrage</span><span>2026</span><span>Totem 3iS</span></div>
-          <p>Parfois le reste du monde n'existe plus. <br> Il ne reste que l'instant, le silence et seulement nous.
-          <br>Réalisé dans le cadre du Totem n°4 de 3iS où les élèves n'ont que 4 jours pour faire un court-métrage.</p>
-          <p>Thème : Sociologie et Narration
-          <br>Contrainte : Voix Off</p>
-        </article>
-
-        <article class="project">
-          <div class="frame">
-            <iframe loading="lazy" src="https://www.youtube.com/embed/MJZmcfl1jpI" allow="fullscreen; picture-in-picture" allowfullscreen title="Pas Dans Un Film"></iframe>
-          </div>
-          <h3>Pas Dans Un Film</h3>
-          <div class="meta"><span class="role">Rôle : Réalisateur</span><span>Court-métrage</span><span>2025</span><span>Fausse Pub</span></div>
-          <p>Machinima qui a gagné le concours de court-métrage BeamNG.Drive organisé par Steelorse</p>
-          <p>Thème : Sécurité Routière
-          <br>Contrainte : Intégrer une image de cheval imposée</p>
-          <div class="meta"><span>Un machinima est un film réalisé à partir d’un moteur de jeu vidéo : on utilise l’univers, les personnages et la caméra du jeu pour raconter une histoire, au lieu de tourner avec de vrais acteurs ou de l’animation classique. Le mot vient de "machine" et "cinéma"</span></div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- À PROPOS -->
-    <section id="apropos">
-      <h2><span class="tc">00:02</span>À propos</h2>
-      <div class="about">
-        <div class="photo">
-          <img loading="lazy" decoding="async" src="FAB_Brendan.jpg" alt="Portrait de Brendan Catteau">
-        </div>
-        <div>
-          <p>Dès l’instant où j’ai eu un ordinateur et une caméra entre les mains, j’ai voulu créer et partager. Ma curiosité m’a poussé à en apprendre toujours plus sur le montage et la réalisation.</p>
-          <p>Aujourd’hui, j’aime la sensation de donner vie à une œuvre audiovisuelle, sous toutes ses formes.</p>
-          <p>Étudiant en audiovisuel à 3iS, je recherche un stage ou une alternance pour 2027 en montage et cadrage afin de progresser au contact de professionnels et de mettre ma créativité au service de vos projets.</p>
-          <div class="tools">
-            <div>
-              <h3>Logiciels</h3>
-              <ul><li>Premiere Pro</li><li>DaVinci Resolve</li><li>Photoshop</li></ul>
-            </div>
-            <!--<div>
-              <h3>Matériel</h3>
-              <ul><li>Caméra : [modèle]</li><li>Optiques : [focales]</li><li>Son et stabilisateur : [modèles]</li></ul>
-            </div>-->
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact" class="contact">
-      <h2><span class="tc">00:03</span>Contact</h2>
-      <p>Une offre de stage ou d'alternance, un projet à tourner ? Contactes-moi, je réponds en 48 h.</p>
-      <div class="actions">
-        <a class="btn" href="mailto:catteau.brendan@gmail.com">catteau.brendan@gmail.com</a>
-        <a class="btn ghost" href="https://www.linkedin.com/in/brendan-catteau/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn ghost" href="https://www.instagram.com/brendan.catteau/" target="_blank" rel="noopener">Instagram</a>
-        <a class="btn ghost" href="https://www.youtube.com/@Brendanctt" target="_blank" rel="noopener">YouTube</a>
-      </div>
-    </section>
-  </main>
-
-  <footer>© 2026 Brendan Catteau</footer>
+<div class="wrap"><header class="top"><a class="logo" href="#">Brendan Catteau</a><nav aria-label="Navigation principale"><a href="#projets">Projets</a><a href="#apropos">À propos</a><a href="#contact">Contact</a></nav></header></div>
+<canvas id="tl" aria-hidden="true"></canvas>
+<main class="wrap">
+<div class="hero">
+<p class="status">Disponible : stage de janvier à mars 2027, alternance à partir de septembre 2027</p>
+<h1><span class="nw">Monteur, cadreur,</span> <span class="nw">réalisateur.</span></h1>
+<p class="lead">Étudiant polyvalent, passionné par le cinéma et les nouvelles technologies. Curieux et déterminé à mener à bien un projet audiovisuel.</p>
 </div>
-
+<section id="projets" style="margin-top:0"><h2 class="label">Projets</h2>
+<article class="row" style="--k:#4a9d6b">
+<div class="v" data-id="jKfJYJEytAU" data-t="Showreel"><img src="https://i.ytimg.com/vi/jKfJYJEytAU/hqdefault.jpg" width="480" height="360" alt=""><a class="go" href="https://www.youtube.com/watch?v=jKfJYJEytAU" aria-label="Lire Showreel"><span class="play"></span></a></div>
+<div class="tx"><h3><span>Showreel</span></h3><p class="meta">Montage, cadrage, réalisation</p><p>Mes travaux en une vidéo.</p></div></article>
+<article class="row" style="--k:#5ab6dd">
+<div class="v" data-id="tUSZ2Bjog1w" data-t="The Keeper"><img loading="lazy" src="https://i.ytimg.com/vi/tUSZ2Bjog1w/hqdefault.jpg" width="480" height="360" alt=""><a class="go" href="https://www.youtube.com/watch?v=tUSZ2Bjog1w" aria-label="Lire The Keeper"><span class="play"></span></a></div>
+<div class="tx"><h3><span>The Keeper</span></h3><p class="meta">Réalisateur, monteur · Court-métrage, 2026, équipe de 5 personnes</p><p>Court-métrage en anglais : trois élèves, dont un Français et deux Anglais, visitent un phare qui semble vide. Tout ne se passe pas comme prévu.</p></div></article>
+<article class="row" style="--k:#7473e0">
+<div class="v" data-id="UI0g2c8khho" data-t="L’Inconnu"><img loading="lazy" src="https://i.ytimg.com/vi/UI0g2c8khho/hqdefault.jpg" width="480" height="360" alt=""><a class="go" href="https://www.youtube.com/watch?v=UI0g2c8khho" aria-label="Lire L’Inconnu"><span class="play"></span></a></div>
+<div class="tx"><h3><span>L’Inconnu</span></h3><p class="meta">Co-réalisateur, monteur · Court-métrage, 2026</p><p>Réalisé en 48 h pour le 48h Challenge 3iS 2026.</p><p class="rules">Imposé : thème <b>Invisible</b>, objet <b>Parapluie</b>, ligne <b>« Am I supposed to like this? »</b></p></div></article>
+<article class="row" style="--k:#f2a93b">
+<div class="v" data-id="24kbAA0801s" data-t="Seulement Nous"><img loading="lazy" src="https://i.ytimg.com/vi/24kbAA0801s/hqdefault.jpg" width="480" height="360" alt=""><a class="go" href="https://www.youtube.com/watch?v=24kbAA0801s" aria-label="Lire Seulement Nous"><span class="play"></span></a></div>
+<div class="tx"><h3><span>Seulement Nous</span></h3><p class="meta">Co-réalisateur, monteur · Court-métrage, 2026, Totem 3iS</p><p>Parfois le reste du monde n’existe plus. Il ne reste que l’instant, le silence et seulement nous. Réalisé dans le cadre du Totem n°4 de 3iS : 4 jours pour faire un court-métrage.</p><p class="rules">Imposé : thème <b>Sociologie et narration</b>, contrainte <b>voix off</b></p></div></article>
+<article class="row" style="--k:#ec7ea4">
+<div class="v" data-id="MJZmcfl1jpI" data-t="Pas Dans Un Film"><img loading="lazy" src="https://i.ytimg.com/vi/MJZmcfl1jpI/hqdefault.jpg" width="480" height="360" alt=""><a class="go" href="https://www.youtube.com/watch?v=MJZmcfl1jpI" aria-label="Lire Pas Dans Un Film"><span class="play"></span></a></div>
+<div class="tx"><h3><span>Pas Dans Un Film</span></h3><p class="meta">Réalisateur · Court-métrage, 2025, fausse pub</p><p>Machinima qui a gagné le concours de court-métrage BeamNG.Drive organisé par Steelorse.</p><p class="rules">Imposé : thème <b>Sécurité routière</b>, une <b>image de cheval</b> à intégrer</p></div></article>
+</section>
+<section id="apropos"><h2 class="label">À propos</h2><div class="ab"><div class="txt"><p>Dès l’instant où j’ai eu un ordinateur et une caméra entre les mains, j’ai voulu créer et partager. Ma curiosité m’a poussé à en apprendre toujours plus sur le montage et la réalisation.</p>
+<p>Aujourd’hui, j’aime la sensation de donner vie à une œuvre audiovisuelle, sous toutes ses formes.</p>
+<p>Étudiant en audiovisuel à 3iS, je recherche un stage ou une alternance pour 2027 en montage et cadrage afin de progresser au contact de professionnels et de mettre ma créativité au service de vos projets.</p>
+<p class="tools"><b>Logiciels</b>Premiere Pro, DaVinci Resolve, Photoshop</p>
+</div><div class="photo"><img loading="lazy" decoding="async" src="FAB_Brendan.jpg" alt="Portrait de Brendan Catteau"></div></div></section>
+<section id="contact"><h2 class="label">Contact</h2><p>Une offre de stage ou d’alternance, un projet à tourner ? Contacte-moi, je réponds en 48 h.</p>
+<a class="mail" href="mailto:catteau.brendan@gmail.com">catteau.brendan@gmail.com</a>
+<p class="links">
+<a href="https://www.linkedin.com/in/brendan-catteau/" target="_blank" rel="noopener">LinkedIn</a>
+<a href="https://www.instagram.com/brendan.catteau/" target="_blank" rel="noopener">Instagram</a>
+<a href="https://www.youtube.com/@Brendanctt" target="_blank" rel="noopener">YouTube</a>
+<a href="Cv%20-%20Brendan%20Catteau.pdf" download>Télécharger mon CV</a>
+</p>
+<footer>© 2026 Brendan Catteau</footer></section>
+</main>
+<script>
+(function(){
+var c=document.getElementById('tl'),x=c.getContext('2d'),W=0,H=0,vis=true,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var cols=['#f2a93b','#ec7ea4','#5ab6dd','#7473e0','#4a9d6b','#a779d8'],ids=['tUSZ2Bjog1w','UI0g2c8khho','24kbAA0801s','MJZmcfl1jpI','jKfJYJEytAU'],imgs=ids.map(function(id){var i=new Image();i.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';return i;});
+var seed=7;function r(){seed=seed*16807%2147483647;return(seed-1)/2147483646;}
+var LOOP=2600,tracks=[0,1,2,3].map(function(k){var a=[],p=0;while(p<LOOP){var w=k?90+r()*300:200+r()*160,g=4+r()*18;if(p+w>LOOP-6){w=LOOP-p-4;g=4;}a.push({x:p,w:w,c:Math.floor(r()*6),i:Math.floor(r()*5)});p+=w+g;}return a;});
+function size(){var d=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);}
+function cover(im,px,py,w,h){if(!im.complete||!im.naturalWidth)return false;var s=Math.max(w/im.naturalWidth,h/(im.naturalHeight*.75)),sw=w/s,sh=h/s;x.drawImage(im,(im.naturalWidth-sw)/2,im.naturalHeight*.125+(im.naturalHeight*.75-sh)/2,sw,sh,px,py,w,h);return true;}
+function draw(t){
+x.clearRect(0,0,W,H);var off=calm?0:(t/1000*46)%LOOP,rh=16,ph=W*.3,y=rh+6,hs=[.44,.17,.17,.17],avail=H-rh-6-8;
+x.fillStyle='#8a8ca5';x.font='10px system-ui';
+for(var k=-LOOP;k<W+LOOP;k+=80){var px=k-off%80;}
+for(var m=0;m<W+80;m+=40){var q=m-(off%40);x.fillRect(q,rh-(Math.round((m+off)/40)%2?4:8),1,rh-(Math.round((m+off)/40)%2?12:8)+4);}
+tracks.forEach(function(tr,k){var h=avail*hs[k]-4;for(var rep=-1;rep<=1;rep++)tr.forEach(function(cl){var px=cl.x+rep*LOOP-off+LOOP*0;px=((px%(LOOP)+LOOP)%LOOP);if(px>W)px-=LOOP;if(px+cl.w<0)return;
+x.globalAlpha=1;x.fillStyle=cols[cl.c];x.fillRect(px,y,cl.w,h);
+if(k===0&&cover(imgs[cl.i],px,y,cl.w,h)){x.fillStyle=cols[cl.c];x.fillRect(px,y+h-5,cl.w,5);}});y+=h+4;});
+x.fillStyle='#ff5b3a';x.fillRect(ph-1,0,2,H);x.beginPath();x.moveTo(ph-7,0);x.lineTo(ph+7,0);x.lineTo(ph,11);x.fill();
+}
+function loop(t){if(vis&&!calm)draw(t);requestAnimationFrame(loop);}
+size();draw(0);addEventListener('resize',function(){size();draw(0);});
+new IntersectionObserver(function(e){vis=e[0].isIntersecting;}).observe(c);
+imgs.forEach(function(i){i.onload=function(){draw(0);};});
+if(!calm)requestAnimationFrame(loop);
+})();
+document.addEventListener('click',function(e){
+var g=e.target.closest('.go');if(!g)return;e.preventDefault();
+var v=g.closest('.v'),f=document.createElement('iframe');
+f.src='https://www.youtube.com/embed/'+v.dataset.id+'?autoplay=1&rel=0';f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.title=v.dataset.t;
+v.appendChild(f);v.classList.add('on');
+});
+</script>
 </body>
 </html>

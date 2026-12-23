@@ -31,7 +31,7 @@ p{max-width:62ch;text-wrap:pretty}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 html[lang="fr"] [lang="en"],html[lang="en"] [lang="fr"]{display:none}
 
-/* la barre de montage : un panneau de logiciel collé en haut, il résume toute la page */
+/*barre de menu*/
 .tl{position:sticky;top:0;z-index:30;background:var(--panel);color:var(--pl)}
 .tl :focus-visible{outline-color:#fff}
 .tl-top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.6rem var(--pad) .35rem}
@@ -58,10 +58,8 @@ html[lang="fr"] [lang="en"],html[lang="en"] [lang="fr"]{display:none}
 
 .sec{scroll-margin-top:var(--tl);padding:clamp(1.75rem,4.5vw,3.25rem) 0}
 
-/* chaque titre est son clip, agrandi, à la couleur qu’il a dans la barre */
 .clipt{display:block;width:fit-content;max-width:100%;padding:.04em .22em .12em;background:var(--c);color:var(--t);font-size:clamp(2.3rem,8vw,5.6rem);overflow-wrap:anywhere}
 
-/* accueil : le titre, ce que je cherche, mon portrait, puis le showreel */
 .hero{padding-top:clamp(1.5rem,4vw,2.75rem)}
 .hero .wrap{container-type:inline-size}
 .hg{--pw:min(40cqw,14rem);display:grid;grid-template-columns:minmax(0,1fr) var(--pw);column-gap:var(--gap);grid-template-areas:"h1 h1" "lead pic" "facts facts" "cta cta"}
@@ -93,7 +91,7 @@ html[lang="en"] .roles{font-size:calc(100cqw / 11.6)}
 .go:hover .bar{text-decoration:underline}
 .vid.on img,.vid.on .go{display:none}
 
-/* films : la vidéo à droite, puis à gauche, puis à droite, puis à gauche */
+/*films */
 .film{padding:clamp(2.25rem,5vw,3.75rem) 0}
 .film .g{display:flex;flex-direction:column;gap:1.3rem}
 .film .clipt{font-size:clamp(2.5rem,12.5vw,4.6rem);text-wrap:balance}
@@ -123,7 +121,7 @@ html[lang="en"] .roles{font-size:calc(100cqw / 11.6)}
   .f2 .vid,.f2 .note,.f4 .vid,.f4 .note{grid-column:1/8}
 }
 
-/* à propos */
+/*à propos */
 .about{padding-top:clamp(3.5rem,8vw,6rem)}
 .ab{display:grid;gap:1.1rem;margin-top:1.6rem;max-width:40rem;font-size:1.12rem}
 .ab .tools{font-size:1rem}.tools b{margin-right:.75rem}
@@ -134,7 +132,7 @@ html[lang="en"] .roles{font-size:calc(100cqw / 11.6)}
 .yr b{font:800 clamp(1.2rem,2.3vw,1.7rem)/1.1 var(--disp);letter-spacing:-.02em}
 @media(min-width:600px){.yr{grid-template-columns:minmax(7rem,11rem) minmax(0,1fr);gap:1rem;align-items:baseline}}
 
-/* contact */
+/* contacte */
 .mail{display:inline-block;margin-top:.8rem;font-size:min(6.6vw,4.8rem);overflow-wrap:anywhere;text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.12em;text-decoration-skip-ink:none}
 .links{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem;margin-top:1.5rem;max-width:none;font-weight:700}.links a{padding:.5rem 0}
 .contact{padding-top:clamp(3.5rem,9vw,7rem)}
@@ -207,9 +205,9 @@ footer{margin-top:clamp(3rem,7vw,5rem);font-size:.9rem}
 </section>
 
 
-<section class="sec about" id="apropos" data-clip data-n="À propos" data-n-en="About" style="--c:#8b8e93;--t:#17181a">
+<section class="sec about" id="apropos" data-clip data-n="À propos de moi" data-n-en="About me" style="--c:#8b8e93;--t:#17181a">
 <div class="wrap">
-<h2 class="clipt"><span lang="fr">À propos</span><span lang="en">About</span></h2>
+<h2 class="clipt"><span lang="fr">À propos de moi</span><span lang="en">About me</span></h2>
 <div class="ab">
 <p><span lang="fr">Dès l’instant où j’ai eu un ordinateur et une caméra entre les mains, j’ai voulu créer et partager. Ma curiosité m’a poussé à en apprendre toujours plus sur le montage et la réalisation.</span><span lang="en">From the moment I got a computer and a camera in my hands, I wanted to create and share. My curiosity pushed me to keep learning more about editing and directing.</span></p>
 <p><span lang="fr">Aujourd’hui, j’aime la sensation de donner vie à une œuvre audiovisuelle, sous toutes ses formes.</span><span lang="en">Today, I enjoy the feeling of bringing an audiovisual work to life, in all its forms.</span></p>
@@ -264,7 +262,7 @@ function measure(){
  secs.forEach(function(s,i){var top=s.getBoundingClientRect().top+scrollY,h=s.offsetHeight;tops[i]=top;var w=Math.max(3,h/span*W-2);clips[i].style.left=((top-base)/span*W)+'px';clips[i].style.width=w+'px';clips[i].classList.toggle('nl',w<64);});
  wave();update();
 }
-/* la tête de lecture suit le haut de ce qui est visible sous la barre ; elle accélère sur le dernier écran pour finir au bout */
+/*tête de lecture */
 function ramp(){var E=Math.max(0,vh-base),L=Math.min(E,max);return{E:E,L:L};}
 function tOf(s){var q=ramp(),ex=q.L>0?q.E*Math.min(1,Math.max(0,(s-(max-q.L))/q.L)):0;return s+base+ex;}
 function update(){
@@ -298,7 +296,7 @@ function setLang(l,save){
 lbs.forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-l'),true);});});
 var l0='fr';try{l0=localStorage.getItem(LS)==='en'?'en':'fr';}catch(e){}
 setLang(l0,false);
-/* vidéos : l’image seule au départ, le lecteur ne charge qu’au clic */
+/*vidéos*/
 document.addEventListener('click',function(e){
  var g=e.target.closest('.go');if(!g)return;e.preventDefault();
  var v=g.closest('.vid'),f=document.createElement('iframe');
